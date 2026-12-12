@@ -1,4 +1,4 @@
-﻿
+
 namespace FlareSolverrSharp.Sample
 {
     static class Program
