@@ -84,17 +84,17 @@ namespace FlareSolverrSharp.Solvers
                     _httpClient.Timeout = TimeSpan.FromMilliseconds(MaxTimeout + 5000);
                     response = await _httpClient.PostAsync(_flareSolverrUri, flareSolverrRequest);
                 }
-                catch (HttpRequestException e)
+                catch (HttpRequestException ex)
                 {
-                    throw new FlareSolverrException("Error connecting to FlareSolverr server: " + e);
+                    throw new FlareSolverrException("Error connecting to FlareSolverr server: " + ex, ex);
                 }
-                catch (Exception e)
+                catch (Exception ex)
                 {
-                    throw new FlareSolverrException("Exception: " + e);
+                    throw new FlareSolverrException("Exception: " + ex, ex);
                 }
                 finally
                 {
-                    _httpClient.Dispose();
+                    _httpClient?.Dispose();
                 }
 
                 // Don't try parsing if FlareSolverr hasn't returned 200 or 500
@@ -107,9 +107,9 @@ namespace FlareSolverrSharp.Solvers
                 {
                     result = await response.Content.ReadFromJsonAsync<FlareSolverrResponse>();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    throw new FlareSolverrException("Error parsing response, check FlareSolverr. Response: " + await response.Content.ReadAsStringAsync());
+                    throw new FlareSolverrException("Error parsing response, check FlareSolverr. Response: " + await response.Content.ReadAsStringAsync(), ex);
                 }
 
                 try
@@ -138,10 +138,10 @@ namespace FlareSolverrSharp.Solvers
                     throw new FlareSolverrException("Unable to map FlareSolverr returned status code, received code: "
                         + result.Status + ". Message: " + result.Message);
                 }
-                catch (ArgumentException)
+                catch (ArgumentException ex)
                 {
                     throw new FlareSolverrException("Error parsing status code, check FlareSolverr log. Status: "
-                            + result.Status + ". Message: " + result.Message);
+                            + result.Status + ". Message: " + result.Message, ex);
                 }
             });
 

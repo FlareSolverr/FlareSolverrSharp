@@ -1,4 +1,5 @@
-﻿using System.Net.Http;
+﻿using System;
+using System.Net.Http;
 
 namespace FlareSolverrSharp.Exceptions
 {
@@ -8,6 +9,10 @@ namespace FlareSolverrSharp.Exceptions
     public class FlareSolverrException : HttpRequestException
     {
         public FlareSolverrException(string message) : base(message)
+        {
+        }
+
+        public FlareSolverrException(string message, Exception inner) : base(message, inner)
         {
         }
     }
