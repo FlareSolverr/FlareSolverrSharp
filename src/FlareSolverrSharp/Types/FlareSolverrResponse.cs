@@ -38,7 +38,7 @@ namespace FlareSolverrSharp.Types
         public string Url { get; set; }
 
         [JsonPropertyName("status")]
-        public string Status { get; set; }
+        public int Status { get; set; }
 
         [JsonPropertyName("headers")]
         public Headers Headers { get; set; }
