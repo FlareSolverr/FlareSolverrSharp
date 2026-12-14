@@ -27,13 +27,16 @@ namespace FlareSolverrSharp.Solvers
         {
             var apiUrl = flareSolverrApiUrl;
             if (!apiUrl.EndsWith("/"))
+            {
                 apiUrl += "/";
+            }
+
             _flareSolverrUri = new Uri(apiUrl + "v1");
         }
 
         public async Task<FlareSolverrResponse> Solve(HttpRequestMessage request, string sessionId = "")
         {
-            return await SendFlareSolverrRequest(GenerateFlareSolverrRequest(request, sessionId));
+            return await SendFlareSolverrRequest(await GenerateFlareSolverrRequest(request, sessionId));
         }
 
         public async Task<FlareSolverrResponse> CreateSession()
@@ -179,15 +182,17 @@ namespace FlareSolverrSharp.Solvers
             return new StringContent(payload, Encoding.UTF8, "application/json");
         }
 
-        private HttpContent GenerateFlareSolverrRequest(HttpRequestMessage request, string sessionId = "")
+        private async Task<HttpContent> GenerateFlareSolverrRequest(HttpRequestMessage request, string sessionId = "")
         {
             FlareSolverrRequest req;
             if (string.IsNullOrWhiteSpace(sessionId))
+            {
                 sessionId = null;
+            }
 
             var url = request.RequestUri.ToString();
 
-            FlareSolverrRequestProxy proxy = GetProxy();
+            var proxy = GetProxy();
 
             if (request.Method == HttpMethod.Get)
             {
@@ -203,14 +208,14 @@ namespace FlareSolverrSharp.Solvers
             else if (request.Method == HttpMethod.Post)
             {
                 // request.Content.GetType() doesn't work well when encoding != utf-8
-                var contentMediaType = request.Content.Headers.ContentType?.MediaType.ToLower() ?? "<null>";
+                var contentMediaType = request.Content.Headers.ContentType?.MediaType.ToLowerInvariant() ?? "<null>";
                 if (contentMediaType.Contains("application/x-www-form-urlencoded"))
                 {
                     req = new FlareSolverrRequestPost
                     {
                         Cmd = "request.post",
                         Url = url,
-                        PostData = request.Content.ReadAsStringAsync().Result,
+                        PostData = await request.Content.ReadAsStringAsync(),
                         MaxTimeout = MaxTimeout,
                         Proxy = proxy,
                         Session = sessionId
@@ -234,6 +239,5 @@ namespace FlareSolverrSharp.Solvers
 
             return GetSolverRequestContent(req);
         }
-
     }
 }

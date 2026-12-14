@@ -81,7 +81,7 @@ namespace FlareSolverrSharp.Tests
 
             // we check the cookies again
             cookies = cookiesContainer.GetCookies(url);
-            Assert.AreEqual(5, cookies.Count); 
+            Assert.AreEqual(5, cookies.Count);
             Assert.IsNotNull(cookies["cf_clearance"]);
         }
 
@@ -149,7 +149,7 @@ namespace FlareSolverrSharp.Tests
             var client = new HttpClient(handler);
             var response = await client.GetAsync(Settings.ProtectedDdgUri);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-            Assert.IsTrue(!response.Content.ReadAsStringAsync().Result.ToLower().Contains("ddos"));
+            Assert.IsTrue(!response.Content.ReadAsStringAsync().Result.ToLowerInvariant().Contains("ddos"));
         }
 
         [TestMethod]
@@ -164,7 +164,7 @@ namespace FlareSolverrSharp.Tests
             var client = new HttpClient(handler);
             var response = await client.GetAsync(Settings.ProtectedCcfUri);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-            Assert.IsTrue(!response.Content.ReadAsStringAsync().Result.ToLower().Contains("ddos"));
+            Assert.IsTrue(!response.Content.ReadAsStringAsync().Result.ToLowerInvariant().Contains("ddos"));
         }
 
         [TestMethod]

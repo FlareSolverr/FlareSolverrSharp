@@ -190,7 +190,7 @@ namespace FlareSolverrSharp.Tests
             var request = new HttpRequestMessage(HttpMethod.Get, uri);
             flareSolverrResponse = await flareSolverr.Solve(request, sessionId);
             Assert.AreEqual("ok", flareSolverrResponse.Status);
-            Assert.AreEqual("200", flareSolverrResponse.Solution.Status);
+            Assert.AreEqual(200, flareSolverrResponse.Solution.Status);
 
             // list sessions
             flareSolverrResponse = await flareSolverr.ListSessions();
