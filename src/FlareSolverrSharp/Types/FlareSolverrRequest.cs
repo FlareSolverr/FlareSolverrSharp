@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 
 namespace FlareSolverrSharp.Types
 {
+    [JsonDerivedType(typeof(FlareSolverrRequestGet))]
+    [JsonDerivedType(typeof(FlareSolverrRequestPost))]
     public class FlareSolverrRequest
     {
         [JsonPropertyName("cmd")]
